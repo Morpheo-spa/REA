@@ -1177,6 +1177,13 @@ offset 0. The MIPS lane admits ELF, and `raw-binary` does not admit
 big-endian MIPS, so REA does not open this image as MIPS. See
 [Nintendo 64 ROMs](https://github.com/morluto/rea/blob/main/docs/guides/firmware/n64-roms.md).
 
+Sony PSP PBP containers (`psp-pbp`, typically `EBOOT.PBP`) are detected from
+the leading `\x00PBP` magic, independent of filename, and use the same
+inspection and extraction workflows. An unencrypted ELF `DATA.PSP` member
+extracts byte-identically for REA's PSP Allegrex Ghidra lane; `~PSP` encrypted
+PRX payloads stay flagged `encrypted: true` and are never decrypted. See
+[Sony PSP PBP containers](https://github.com/morluto/rea/blob/main/docs/guides/firmware/psp-pbp-containers.md).
+
 Legacy Qualcomm MBN boot images (`sbl1.mbn`, `aboot.mbn`, `tz.mbn`) use the
 same inspection and extraction workflows. The header has no magic; REA claims
 it only when version 3, 5 or 6 sizes and pointers are self-consistent.

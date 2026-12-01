@@ -624,6 +624,11 @@ export const documentationSections = [
         route: "/n64-roms",
       },
       {
+        text: "Sony PSP PBP containers",
+        source: "guides/firmware/psp-pbp-containers.md",
+        route: "/psp-pbp-containers",
+      },
+      {
         text: "Flash SWF files",
         source: "guides/artifacts/swf-artifacts.md",
         route: "/swf-artifacts",
