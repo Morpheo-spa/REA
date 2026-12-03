@@ -10,6 +10,18 @@ import type {
   ModelArtifactPartial,
 } from "./modelArtifact.js";
 
+/** Caller-selected pickle budgets are recorded only when the caller set them. */
+const modelEvidenceParameters = (parameters: ModelArtifactInput) => ({
+  path: parameters.path,
+  hash: parameters.hash,
+  ...(parameters.max_pickle_opcodes === undefined
+    ? {}
+    : { max_pickle_opcodes: parameters.max_pickle_opcodes }),
+  ...(parameters.max_pickle_memo_entries === undefined
+    ? {}
+    : { max_pickle_memo_entries: parameters.max_pickle_memo_entries }),
+});
+
 /** One Evidence interpretation for success and observations retained by file finalization failures. */
 export const createModelArtifactEvidence = (
   report: ModelArtifact,
@@ -24,12 +36,21 @@ export const createModelArtifactEvidence = (
     provider,
     {
       operation: "inspect_model_artifact",
-      parameters: { path: parameters.path, hash: parameters.hash },
+      parameters: modelEvidenceParameters(parameters),
       result: report,
       confidence: "observed",
+      // A ZIP checkpoint's header is its data.pkl record, not a file prefix.
       locations: [
         { kind: "artifact-path", path: source.path },
-        { kind: "file-offset-range", start: 0, end: source.header_length },
+        ...(report.format === "pytorch-zip"
+          ? []
+          : [
+              {
+                kind: "file-offset-range" as const,
+                start: 0,
+                end: source.header_length,
+              },
+            ]),
       ],
       limitations: [
         ...(source.sha256 === null
@@ -51,7 +72,7 @@ export const createModelArtifactPartialEvidence = (
 ): Evidence =>
   createEvidence(unknownTarget("not-observed"), provider, {
     operation: "inspect_model_artifact",
-    parameters: { path: parameters.path, hash: parameters.hash },
+    parameters: modelEvidenceParameters(parameters),
     result: partial,
     confidence: "observed",
 
