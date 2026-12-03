@@ -101,6 +101,7 @@ import { createEspNvsService } from "./binaryDiagnostics/espNvs.js";
 import { createFirmwareVectorTableService } from "./binaryDiagnostics/firmwareVectorTable.js";
 import { createElfNotesService } from "./binaryDiagnostics/elfNotes.js";
 import { createDwarfUnitsService } from "./binaryDiagnostics/dwarfUnits.js";
+import { createAutoitAutohotkeyService } from "./binaryDiagnostics/autoitAutohotkey.js";
 import { createElfDebugLinkService } from "./binaryDiagnostics/elfDebugLink.js";
 import { createNativeInitializersService } from "./binaryDiagnostics/nativeInitializers.js";
 import { createElfUnwindRangesService } from "./binaryDiagnostics/elfUnwindRanges.js";
@@ -421,6 +422,7 @@ const modules = {
   firmwareVectorTable: service(() => createFirmwareVectorTableService()),
   elfNotes: service(() => createElfNotesService()),
   dwarfUnits: service(() => createDwarfUnitsService()),
+  autoitAutohotkey: service(() => createAutoitAutohotkeyService()),
   elfDebugLink: service(() => createElfDebugLinkService()),
   nativeInitializers: service(() => createNativeInitializersService()),
   elfUnwindRanges: service(() => createElfUnwindRangesService()),

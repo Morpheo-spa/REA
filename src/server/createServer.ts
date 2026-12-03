@@ -242,6 +242,7 @@ export const createServer = (
     debPackage,
     mavenGradleMetadata,
     dwarfUnits,
+    autoitAutohotkey,
     elfDependencies,
     webNetworkCapture,
     javascriptRecovery,
@@ -441,6 +442,7 @@ export const createServer = (
         firmwareArchitectureCandidates,
         recordedCrash,
         dwarfUnits,
+        autoitAutohotkey,
         elfDependencies,
       });
     },
